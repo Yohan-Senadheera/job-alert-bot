@@ -86,6 +86,14 @@ class Profile:
         self.caution = _rx(p.get("caution_words", []))
         self.priority = _rx(p.get("priority_keywords", []))
         self.broad = _rx(p.get("broad_keywords", []))
+        self.near = _rx(p.get("near_places", []))
+        self.perks = _rx(p.get("transport_words", []))
+
+    def commute(self, job, text):
+        """Flags for the alert: office near home or on the train line, and transport offered."""
+        where = (job.get("location", "") + " " + job["title"]).lower()
+        body = (text or "").lower()
+        return any_hit(self.near, where) or any_hit(self.near, body), any_hit(self.perks, body)
 
     def classify(self, job):
         """Return 'top', 'strong', 'general', 'caution' or None for this person."""
@@ -574,7 +582,7 @@ def forget(sent, job):
     sent.pop("t:" + re.sub(r"\W+", "", (job["title"] + job.get("company", "")).lower()), None)
 
 
-def fmt(job, level, label, f=None):
+def fmt(job, level, label, f=None, near=False, transport=False):
     e = html.escape
     lines = [f"<b>{e(PRIORITY.get(level, ''))}</b>", f"<i>{e(label)}</i>", "━━━━━━━━━━━━━━",
              f"💼 <b>{e(job['title'])}</b>"]
@@ -582,6 +590,10 @@ def fmt(job, level, label, f=None):
         lines.append(f"🏢 {e(job['company'])}")
     if job.get("location"):
         lines.append(f"📍 {e(job['location'])}")
+    if near:
+        lines.append("🚆 <b>Near home or on the train line</b>")
+    if transport:
+        lines.append("🚌 <b>Ad mentions transport</b>")
     if job.get("closing"):
         lines.append(f"⏳ Closes: {e(job['closing'])}")
     if f:
@@ -711,7 +723,10 @@ def run(dry=False):
         fits = fit.score(CFG["profiles"][prof.key], items, st, ENV.get("GEMINI_API_KEY"), gcfg,
                          lambda m: send(m, ("CHAT_YOHAN",)), log)
         order = {"top": -1, "strong": 0, "general": 1, "broad": 2, "caution": 3}
-        for (j, lvl), f, it in sorted(zip(top, fits, items), key=lambda x: (order[x[0][1]], -x[1]["fit"])):
+        flags = [prof.commute(j, it[1]) for (j, _), it in zip(top, items)]
+        for (j, lvl), f, it, (near, transport) in sorted(
+                zip(top, fits, items, flags),
+                key=lambda x: (order[x[0][1]], -(x[3][0] or x[3][1]), -x[1]["fit"])):
             # a plain "engineer" title is only sent when the AI rates the fit 5 or more; the broad
             # "general" and "caution" matches are dropped only on a weak fit; telecom/network/RF matches
             # ("strong", "top") are always sent, whatever the years asked
@@ -728,7 +743,7 @@ def run(dry=False):
             if weak_general or mismatch:
                 log(f"{prof.key}: dropped, ad does not match ({f['fit']}) {j['title']} | {j.get('company')}")
                 continue
-            send(fmt(j, lvl, prof.label, f), prof.send_to)
+            send(fmt(j, lvl, prof.label, f, near, transport), prof.send_to)
         rest = len([m for m in matches if m[1] != "broad"]) - cap
         if rest > 0:
             send(f"{html.escape(prof.label)}: ... and {rest} more matches this round.",
