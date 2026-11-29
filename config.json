@@ -661,7 +661,20 @@
         "devnetops",
         "netdevops",
         "network automation",
-        "infrastructure automation"
+        "infrastructure automation",
+        "cloud ops",
+        "mlops",
+        "software engineer - devops",
+        "software engineer - platform",
+        "software engineer - cloud",
+        "software engineer - infrastructure",
+        "software engineer (devops)",
+        "software engineer (platform)",
+        "software engineer (cloud)",
+        "devops software engineer",
+        "platform software engineer",
+        "cloud software engineer",
+        "infrastructure software engineer"
       ],
       "general_keywords": [
         "network engineer",
@@ -700,7 +713,17 @@
         "dialog",
         "slt",
         "mobitel",
-        "hutch"
+        "hutch",
+        "hatchyard",
+        "intalent",
+        "frontwalker",
+        "canonical",
+        "govtech",
+        "velaris",
+        "enactor",
+        "codification",
+        "insighture",
+        "rootcode"
       ],
       "company_role_words": [
         "devops",
@@ -709,7 +732,8 @@
         "infrastructure",
         "platform",
         "reliability",
-        "systems engineer"
+        "systems engineer",
+        "software engineer"
       ],
       "exclude_title_words": [
         "manager",
@@ -812,7 +836,12 @@
         "Kubernetes",
         "Infrastructure Engineer",
         "Full Stack Engineer",
-        "Full Stack DevOps"
+        "Full Stack DevOps",
+        "Junior DevOps Engineer",
+        "Graduate DevOps",
+        "Trainee DevOps Engineer",
+        "Associate Cloud Engineer",
+        "Software Engineer DevOps"
       ],
       "topjobs_categories": [
         "SDQ",
@@ -938,6 +967,9 @@
   },
   "smartrecruiters_portals": {
     "IFS": "IFS1"
+  },
+  "greenhouse_portals": {
+    "Canonical": "canonical"
   },
   "remote": {
     "_note": "remote jobs open to Sri Lanka, for one profile; see sources_remote.py for the checks",

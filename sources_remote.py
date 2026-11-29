@@ -217,6 +217,29 @@ def smartrecruiters(session, portals):
     return out
 
 
+def greenhouse(session, portals):
+    # Greenhouse boards list every open job. Keep only roles that can be done
+    # from Sri Lanka: worldwide, APAC/Asia or Sri Lanka in the location.
+    ok = re.compile(r"worldwide|global|apac|asia|sri lanka|colombo", re.I)
+    out = []
+    for name, board in portals.items():
+        r = session.get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs", timeout=40)
+        for j in r.json().get("jobs", []):
+            where = (j.get("location") or {}).get("name", "")
+            if not ok.search(where):
+                continue
+            out.append({
+                "id": f"greenhouse:{board}:{j['id']}",
+                "title": j["title"],
+                "company": name,
+                "location": where,
+                "closing": "",
+                "url": j["absolute_url"],
+                "source": f"{name} careers",
+            })
+    return out
+
+
 def itpro(session, pages=3):
     """itpro.lk lists newest IT jobs first, 50 a page (?p=N). The site is slow, so only the
     newest pages are read; anything older was already seen on an earlier run."""

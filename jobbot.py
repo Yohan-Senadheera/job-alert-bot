@@ -501,6 +501,7 @@ SOURCES = [("topjobs", src_topjobs), ("xpress", src_xpress), ("ikman", src_ikman
            ("careers-page.com", lambda: remote.careers_page_com(S, CFG.get("careers_page_portals", {}))),
            ("recruitee", lambda: remote.recruitee(S, CFG.get("recruitee_portals", {}))),
            ("smartrecruiters", lambda: remote.smartrecruiters(S, CFG.get("smartrecruiters_portals", {}))),
+           ("greenhouse", lambda: remote.greenhouse(S, CFG.get("greenhouse_portals", {}))),
            ("99x", lambda: remote.x99(S)),
            ("rooster", lambda: remote.rooster(S)),
            ("jobhub", lambda: remote.jobhub(S)),
