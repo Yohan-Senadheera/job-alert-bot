@@ -723,7 +723,26 @@
         "enactor",
         "codification",
         "insighture",
-        "rootcode"
+        "rootcode",
+        "synapsys",
+        "dfcc",
+        "commercial bank",
+        "hatton national bank",
+        "hnb",
+        "sampath",
+        "ndb",
+        "national development bank",
+        "seylan",
+        "nations trust",
+        "pan asia bank",
+        "people's bank",
+        "bank of ceylon",
+        "epic lanka",
+        "interblocks",
+        "lolc technologies",
+        "lolc",
+        "lankapay",
+        "colombo stock exchange"
       ],
       "company_role_words": [
         "devops",
@@ -840,11 +859,15 @@
         "Graduate DevOps",
         "Trainee DevOps Engineer",
         "Associate Cloud Engineer",
-        "Software Engineer DevOps"
+        "Software Engineer DevOps",
+        "DevOps Bank",
+        "DevOps Banking",
+        "Cloud Engineer Bank"
       ],
       "topjobs_categories": [
         "SDQ",
-        "HNS"
+        "HNS",
+        "BAF"
       ],
       "career_pages": {},
       "summary": "Computer Engineering graduate (2026), University of Peradeniya. SRE intern at WSO2 Apr-Oct 2026: multi-cloud CI/CD on Argo, PKI certificate automation. Skills: Kubernetes (AKS, EKS, k3s), Docker, Terraform, Helm, Azure DevOps, GitHub Actions, GitOps, AWS, Azure, Prometheus/Grafana, Linux, Bash, Python, networking (CCNA 1-3), private 5G project. Wants SRE, DevOps, cloud or platform roles first. Also open to software engineer and full-stack roles only when they focus on DevOps, CI/CD, cloud, platform or infrastructure work (for example building deployment pipelines, internal platforms or infrastructure tooling). Not interested in plain software developer, web, mobile, PHP, .NET or front-end roles where DevOps is not the main work, or architect roles; under 1 year of experience, so entry level or associate level only.",
