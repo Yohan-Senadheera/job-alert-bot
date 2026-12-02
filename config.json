@@ -633,7 +633,14 @@
         "travelling allowance",
         "traveling allowance",
         "travel allowance"
-      ]
+      ],
+      "filtered_career_pages": {
+        "Commercial Bank": "https://www.combank.lk/careers",
+        "Seylan Bank": "https://www.seylan.lk/careers",
+        "Bank of Ceylon": "https://www.boc.lk/careers",
+        "Synapsys (DFCC)": "https://synapsys.lk/careers/",
+        "LankaPay": "https://www.lankapay.net/careers"
+      }
     },
     "yohan": {
       "label": "🟦💻 YOHAN",
@@ -906,7 +913,14 @@
         "full stack",
         "fullstack",
         "full-stack"
-      ]
+      ],
+      "filtered_career_pages": {
+        "Commercial Bank": "https://www.combank.lk/careers",
+        "Seylan Bank": "https://www.seylan.lk/careers",
+        "Bank of Ceylon": "https://www.boc.lk/careers",
+        "Synapsys (DFCC)": "https://synapsys.lk/careers/",
+        "LankaPay": "https://www.lankapay.net/careers"
+      }
     }
   },
   "exclude_locations": [

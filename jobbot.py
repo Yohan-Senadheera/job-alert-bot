@@ -83,6 +83,8 @@ class Profile:
         self.role = _rx(p["company_role_words"])
         self.excl = _rx(p["exclude_title_words"])
         self.career_names = set(p.get("career_pages", {}))
+        # pages with many non-tech posts (banks): only lines whose title matches this person's keywords
+        self.filtered_names = set(p.get("filtered_career_pages", {}))
         self.caution = _rx(p.get("caution_words", []))
         self.priority = _rx(p.get("priority_keywords", []))
         self.broad = _rx(p.get("broad_keywords", []))
@@ -97,7 +99,8 @@ class Profile:
 
     def classify(self, job):
         """Return 'top', 'strong', 'general', 'caution' or None for this person."""
-        if job.get("career") and job["company"] not in self.career_names:
+        filtered = job.get("career") and job["company"] in self.filtered_names
+        if job.get("career") and job["company"] not in self.career_names and not filtered:
             return None
         if job.get("only") and job["only"] != self.key:
             return None
@@ -107,7 +110,7 @@ class Profile:
         if any_hit(self.excl, title) or any_hit(EXCL_LOC, where):
             return None
         lvl = None
-        if job.get("career"):
+        if job.get("career") and not filtered:
             # a new job-like line on a company careers page: alert unless excluded above
             return "top" if any_hit(self.priority, title) else "strong"
         if any_hit(self.priority, title):
@@ -314,7 +317,8 @@ def src_linkedin():
 
 JOBWORDS = re.compile(r"\b(engineer|executive|officer|manager|analyst|specialist|intern|trainee|associate|"
                       r"technician|consultant|administrator|developer|lead|coordinator|architect)\b", re.I)
-NOT_JOB = re.compile(r"@|https?:|resume|degree in|diploma in|qualification|identify|generate|responsib", re.I)
+NOT_JOB = re.compile(r"@|https?:|resume|degree in|diploma in|qualification|identify|generate|responsib|"
+                     r"certifications? in|e\.g\.|results\s*:", re.I)
 
 
 DIALOG_PORTAL = "https://hcmcloud.dialog.lk/CareerPortal/Careers?q=bEopnWmcv9llMiBG3zygOw%3D%3D"
@@ -461,7 +465,7 @@ def src_career_pages():
     """Company career pages have no common format, so collect the job-like
     text lines and links on each page; a line not seen before is an alert."""
     out = []
-    for name, url in union("career_pages"):
+    for name, url in union("career_pages") + [x for x in union("filtered_career_pages") if x not in union("career_pages")]:
         try:
             r = S.get(url, timeout=30)
         except requests.exceptions.RequestException as ex:
