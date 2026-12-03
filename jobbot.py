@@ -90,6 +90,7 @@ class Profile:
         self.broad = _rx(p.get("broad_keywords", []))
         self.near = _rx(p.get("near_places", []))
         self.perks = _rx(p.get("transport_words", []))
+        self.near_label = p.get("near_label", "Near home or on the train line")
 
     def commute(self, job, text):
         """Flags for the alert: office near home or on the train line, and transport offered."""
@@ -265,8 +266,13 @@ LI_STATE = {"offset": 0}
 
 
 def li_search(q, tpr):
+    # "DevOps @ Kandy" searches only that area (config "linkedin_geos" maps the place to LinkedIn's geoId);
+    # a plain place name in "location" is ignored by LinkedIn and gives all of Sri Lanka
+    q, _, place = q.partition(" @ ")
+    geo = CFG.get("linkedin_geos", {}).get(place.strip().lower())
+    where = f"geoId={geo}&distance=25" if geo else "location=Sri%20Lanka"
     url = ("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
-           f"?keywords={quote_plus(q)}&location=Sri%20Lanka&f_TPR={tpr}&start=0")
+           f"?keywords={quote_plus(q.strip())}&{where}&f_TPR={tpr}&start=0")
     for attempt in range(2):  # LinkedIn answers 429 when asked too often: wait, then try once more
         r = S.get(url, timeout=30)
         if r.status_code != 429:
@@ -587,7 +593,7 @@ def forget(sent, job):
     sent.pop("t:" + re.sub(r"\W+", "", (job["title"] + job.get("company", "")).lower()), None)
 
 
-def fmt(job, level, label, f=None, near=False, transport=False):
+def fmt(job, level, label, f=None, near=False, transport=False, near_label="Near home or on the train line"):
     e = html.escape
     lines = [f"<b>{e(PRIORITY.get(level, ''))}</b>", f"<i>{e(label)}</i>", "━━━━━━━━━━━━━━",
              f"💼 <b>{e(job['title'])}</b>"]
@@ -596,7 +602,7 @@ def fmt(job, level, label, f=None, near=False, transport=False):
     if job.get("location"):
         lines.append(f"📍 {e(job['location'])}")
     if near:
-        lines.append("🚆 <b>Near home or on the train line</b>")
+        lines.append(f"📌 <b>{e(near_label)}</b>")
     if transport:
         lines.append("🚌 <b>Ad mentions transport</b>")
     if job.get("closing"):
@@ -748,7 +754,7 @@ def run(dry=False):
             if weak_general or mismatch:
                 log(f"{prof.key}: dropped, ad does not match ({f['fit']}) {j['title']} | {j.get('company')}")
                 continue
-            send(fmt(j, lvl, prof.label, f, near, transport), prof.send_to)
+            send(fmt(j, lvl, prof.label, f, near, transport, prof.near_label), prof.send_to)
         rest = len([m for m in matches if m[1] != "broad"]) - cap
         if rest > 0:
             send(f"{html.escape(prof.label)}: ... and {rest} more matches this round.",

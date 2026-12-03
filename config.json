@@ -869,7 +869,12 @@
         "Software Engineer DevOps",
         "DevOps Bank",
         "DevOps Banking",
-        "Cloud Engineer Bank"
+        "Cloud Engineer Bank",
+        "DevOps @ Kandy",
+        "Site Reliability @ Kandy",
+        "Cloud Engineer @ Kandy",
+        "Platform Engineer @ Kandy",
+        "Software Engineer @ Kandy"
       ],
       "topjobs_categories": [
         "SDQ",
@@ -920,7 +925,22 @@
         "Bank of Ceylon": "https://www.boc.lk/careers",
         "Synapsys (DFCC)": "https://synapsys.lk/careers/",
         "LankaPay": "https://www.lankapay.net/careers"
-      }
+      },
+      "near_places": [
+        "kandy",
+        "peradeniya",
+        "katugastota",
+        "katugasthota",
+        "digana",
+        "pilimathalawa",
+        "gampola",
+        "kadugannawa",
+        "kundasale",
+        "tennekumbura",
+        "akurana",
+        "pallekele"
+      ],
+      "near_label": "Kandy area"
     }
   },
   "exclude_locations": [
@@ -1030,5 +1050,8 @@
     "block_companies": [
       "thehivecareers"
     ]
+  },
+  "linkedin_geos": {
+    "kandy": "102463948"
   }
 }
