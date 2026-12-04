@@ -402,7 +402,16 @@
         "property",
         "developers",
         "estate",
-        "quantity"
+        "quantity",
+        "forward deployed",
+        "fde",
+        "full-stack",
+        "fullstack",
+        "solutions developer",
+        "application engineer",
+        "software engineer",
+        "web",
+        "mobile app"
       ],
       "linkedin_queries": [
         "network engineer",
